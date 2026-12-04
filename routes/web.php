@@ -55,6 +55,8 @@ use App\Http\Controllers\Admin\ClassRoutineController;
 use App\Http\Controllers\Admin\AdmitCardController;
 use App\Http\Controllers\Admin\TeacherEvaluationController;
 use App\Http\Controllers\Admin\AdmissionTestController;
+use App\Http\Controllers\Admin\NoticeController;
+use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Frontend\AdmissionResultController;
 
 
@@ -625,9 +627,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     | TEACHER PORTAL
     |--------------------------------------------------------------------------
     */
-    Route::prefix('teacher')->name('teacher.')->middleware('role:Teacher')->group(function () {
-        Route::get('/dashboard', fn() => view('teacher.dashboard'))->name('dashboard');
-    });
+    // Teacher portal routes are defined once below (TeacherPortalController).
 
     /*
     |--------------------------------------------------------------------------
@@ -725,6 +725,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::delete('/{payment}', [PayrollController::class, 'destroy'])->name('destroy');
         });
 
+
+        // Notices
+        Route::resource('notices', NoticeController::class)->except(['show']);
+
+        // Notifications
+        Route::prefix('notifications')->name('notifications.')->group(function () {
+            Route::get('/', [NotificationController::class, 'index'])->name('index');
+            Route::get('/create', [NotificationController::class, 'create'])->name('create');
+            Route::post('/send', [NotificationController::class, 'send'])->name('send');
+            Route::post('/read-all', [NotificationController::class, 'markAllRead'])->name('read-all');
+            Route::post('/{id}/read', [NotificationController::class, 'markAsRead'])->name('read');
+        });
 
         // Backup
         Route::prefix('backup')->name('backup.')->group(function () {

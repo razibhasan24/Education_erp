@@ -62,7 +62,7 @@
                     </div>
                     <div class="form-group"><label>ইমেইল *</label><input type="email" name="email" class="form-control" required></div>
                     <div class="form-group"><label>মোবাইল *</label><input type="text" name="phone" class="form-control" required></div>
-                    <small class="text-muted">ডিফল্ট পাসওয়ার্ড: <b>password</b></small>
+                    <small class="text-muted">একটি অস্থায়ী পাসওয়ার্ড স্বয়ংক্রিয়ভাবে তৈরি হবে এবং সংরক্ষণের পর একবার দেখানো হবে</small>
                 </div>
                 <div class="card-footer">
                     <button class="btn btn-success btn-block"><i class="fas fa-save"></i> সংরক্ষণ করুন</button>

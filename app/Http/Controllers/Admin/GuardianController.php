@@ -43,14 +43,16 @@ class GuardianController extends Controller
             'student_ids.*' => 'exists:students,id',
         ]);
 
+        $plainPassword = \Illuminate\Support\Str::random(10);
+
         DB::beginTransaction();
         try {
             $user = User::create([
                 'name' => $validated['name'],
                 'email' => $validated['email'],
-                'username' => 'gdn' . time(),
+                'username' => 'gdn' . strtolower(\Illuminate\Support\Str::random(8)),
                 'phone' => $validated['phone'],
-                'password' => Hash::make('password'),
+                'password' => Hash::make($plainPassword),
                 'user_type' => 'guardian',
                 'is_active' => true,
             ]);
@@ -68,10 +70,11 @@ class GuardianController extends Controller
 
             DB::commit();
             return redirect()->route('admin.guardians.index')
-                ->with('success', 'অভিভাবক সফলভাবে যোগ হয়েছেন। ডিফল্ট পাসওয়ার্ড: password');
+                ->with('success', 'অভিভাবক সফলভাবে যোগ হয়েছেন। অস্থায়ী পাসওয়ার্ড (একবারই দেখানো হবে): ' . $plainPassword);
         } catch (\Exception $e) {
             DB::rollBack();
-            return back()->with('error', $e->getMessage())->withInput();
+            report($e);
+            return back()->with('error', 'অভিভাবক যোগ করা যায়নি, আবার চেষ্টা করুন।')->withInput();
         }
     }
 

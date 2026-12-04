@@ -50,7 +50,7 @@
                         <input type="file" name="photo" accept="image/*" onchange="document.getElementById('preview').src=window.URL.createObjectURL(this.files[0])" class="form-control-file">
                     </div>
                     <div class="form-group"><label>ইমেইল *</label><input type="email" name="email" class="form-control" required></div>
-                    <small class="text-muted">ডিফল্ট পাসওয়ার্ড: <b>password</b></small>
+                    <small class="text-muted">একটি অস্থায়ী পাসওয়ার্ড স্বয়ংক্রিয়ভাবে তৈরি হবে এবং সংরক্ষণের পর একবার দেখানো হবে।</small>
                 </div>
                 <div class="card-footer">
                     <button class="btn btn-success btn-block"><i class="fas fa-save"></i> সংরক্ষণ</button>

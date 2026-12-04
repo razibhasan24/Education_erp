@@ -145,7 +145,7 @@
                         <label>লগইন ইমেইল (ঐচ্ছিক)</label>
                         <input type="email" name="email" value="{{ old('email') }}" class="form-control @error('email') is-invalid @enderror">
                         @error('email')<span class="text-danger small">{{ $message }}</span>@enderror
-                        <small class="text-muted">দিলে স্টুডেন্ট ড্যাশবোর্ডে লগইন করতে পারবে। ডিফল্ট পাসওয়ার্ড: <b>password</b></small>
+                        <small class="text-muted">দিলে স্টুডেন্ট ড্যাশবোর্ডে লগইন করতে পারবে। একটি অস্থায়ী পাসওয়ার্ড স্বয়ংক্রিয়ভাবে তৈরি হবে এবং সংরক্ষণের পর একবার দেখানো হবে</small>
                     </div>
                     <div class="form-group">
                         <label>মোবাইল</label>

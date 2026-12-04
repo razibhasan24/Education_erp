@@ -72,6 +72,7 @@ class StudentController extends Controller
             'phone' => 'nullable|string|max:20',
         ]);
 
+        $plainPassword = \Illuminate\Support\Str::random(10);
         DB::beginTransaction();
         try {
             // ইউজার অ্যাকাউন্ট তৈরি (লগইন করার জন্য)
@@ -82,7 +83,7 @@ class StudentController extends Controller
                     'email' => $validated['email'],
                     'username' => 'stu' . time(),
                     'phone' => $validated['phone'] ?? null,
-                    'password' => Hash::make('password'),
+                    'password' => Hash::make($plainPassword),
                     'user_type' => 'student',
                     'is_active' => true,
                 ]);
@@ -100,7 +101,7 @@ class StudentController extends Controller
 
             DB::commit();
             return redirect()->route('admin.students.index')
-                ->with('success', 'শিক্ষার্থী সফলভাবে ভর্তি হয়েছে। ডিফল্ট পাসওয়ার্ড: password');
+                ->with('success', 'শিক্ষার্থী সফলভাবে ভর্তি হয়েছে। অস্থায়ী পাসওয়ার্ড (একবারই দেখানো হবে): ' . $plainPassword);
         } catch (\Exception $e) {
             DB::rollBack();
             return back()->withInput()->with('error', 'সমস্যা হয়েছে: ' . $e->getMessage());

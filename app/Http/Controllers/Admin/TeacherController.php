@@ -48,6 +48,7 @@ class TeacherController extends Controller
             'employment_type' => 'required|in:permanent,contractual,part_time',
         ]);
 
+        $plainPassword = \Illuminate\Support\Str::random(10);
         DB::beginTransaction();
         try {
             $user = User::create([
@@ -55,7 +56,7 @@ class TeacherController extends Controller
                 'email' => $validated['email'],
                 'username' => 'tch' . time(),
                 'phone' => $validated['phone'],
-                'password' => Hash::make('password'),
+                'password' => Hash::make($plainPassword),
                 'user_type' => 'teacher',
                 'is_active' => true,
             ]);
@@ -72,7 +73,7 @@ class TeacherController extends Controller
 
             DB::commit();
             return redirect()->route('admin.teachers.index')
-                ->with('success', 'শিক্ষক সফলভাবে যোগ হয়েছে। ডিফল্ট পাসওয়ার্ড: password');
+                ->with('success', 'শিক্ষক সফলভাবে যোগ হয়েছে। অস্থায়ী পাসওয়ার্ড (একবারই দেখানো হবে): ' . $plainPassword);
         } catch (\Exception $e) {
             DB::rollBack();
             return back()->withInput()->with('error', $e->getMessage());
